@@ -10,8 +10,8 @@ flowchart LR
  subgraph CF[Proposed private control environment]
  G -->|Authenticated command| C[S2 Control]
  C -->|Sole writer| DB[(Metadata and outbox)]
- C -->|C4 permits| B[S4 Broker]
- C -->|C5 event claim| D[S6 Delivery]
+ B[S4 Broker] -->|C4 validates claim and rights| C
+ D[S6 Delivery] -->|C5 claims and acknowledges| C
  T[S3 Transfer] -->|C2 attestation| C
  T --> ST[(Stage store)]
  T --> SE[(Protected seal store)]
@@ -19,7 +19,8 @@ flowchart LR
  subgraph Linux[Isolated Linux environment]
  R[S5 Runner]
  end
- C -->|C1 phase claim| R
+ R -->|C1 request claim| C
+ C -->|Optional dispatch or wakeup| R
  R -->|C2 staging| T
  B -->|Scoped synthetic grant| R
  D --> N[Synthetic destination]
@@ -31,7 +32,8 @@ flowchart LR
 flowchart TD
  A[Operator authenticates] --> B{S2 authorizes and admits C1}
  B -->|Denied| X[Return denial]
- B -->|Admitted or replay| C[Record intent and phase claim]
+ B -->|Matching replay| Z[Return original receipt without new execution]
+ B -->|New admission| C[Record intent and phase claim]
  C --> D[S5 executes bounded synthetic plan]
  D --> E[S3 verifies final protected seal C2]
  E --> F{S2 fences C8 result}
@@ -51,20 +53,30 @@ sequenceDiagram
  participant D as S6 Delivery
  User->>G: Admit pinned configuration, replay key
  G->>C: C1 authenticated command
- C-->>G: Durable receipt or denial
- C->>R: Phase claim after intent
+ alt matching replay
+ C-->>G: Original receipt without new execution
+ else new admission
+ C-->>G: New durable admission receipt
+ C-->>R: Optional dispatch or wakeup
+ R->>C: Request phase claim
+ C-->>R: Fenced claim after intent
  R->>T: Stage plan and output
  T->>T: Verify final create-only sealed bytes
  T-->>R: Trusted seal attestation
  R->>C: C8 completion with claim and attestation
  C->>C: Fence and atomically record result, receipt, outbox
  Note over C: Plan-only leaves state head unchanged
- C-->>R: Receipt; retry identical input after loss
+ C-->>R: Receipt
+ Note over R,C: On lost reply query receipt or retry identical command
  User->>G: Review or download plan
  G->>C: Recheck current authorization
  C->>T: Authorized scoped read
- T-->>User: Exact protected result via authorized path
+ T-->>G: Exact protected result
+ G-->>User: Authorized response
  D->>C: Claim and acknowledge event ID
+ else denied or conflicting replay
+ C-->>G: Denial or conflict
+ end
 ```
 
 ## Guarded apply and uncertain effect
@@ -79,13 +91,17 @@ flowchart TD
  E -->|Known complete| F[S3 verifies state seal C2]
  F --> G{S2 fences epoch, phase, claim, approved plan and expected head C3}
  G -->|Pass| H[Commit state pointer and receipt]
- G -->|Fail| Q[Quarantine and reconcile]
+ G -->|Explicit guard rejection| Q[Quarantine and reconcile]
+ H -->|Reply lost| L[Query S2 by operation ID and verify recorded payload]
+ L -->|Matching receipt found| M[Return winning receipt without rerunning effects]
+ L -->|Outcome unresolved or mismatch| Q
  E -->|Timeout, crash or unknown effect| Q
  Q --> R[Stop grants and fence old activity]
  R --> S[Revoke or demonstrate expiry; settle in-flight calls]
  S --> T[Operator inspects actual provider objects and engine state]
  T -->|Evidence incomplete| Q
- T -->|Resolution recorded| U[Fresh authority and approval as required]
+ T -->|Resolution recorded| U[Terminal safe disposition of this attempt]
+ U --> V[If needed create fresh scoped intent and claim with new approval as required]
 ```
 
 ```mermaid
@@ -97,10 +113,15 @@ stateDiagram-v2
  Effecting --> StateSealed: effect known and bytes sealed
  StateSealed --> Committed: C3 atomic guard succeeds
  Effecting --> Quarantined: uncertain effect
- StateSealed --> Quarantined: stale or failed commit
+ StateSealed --> Quarantined: explicit guard rejection or unresolved reply
  Quarantined --> Quarantined: evidence incomplete
- Quarantined --> PlanReady: independent reconciliation and fresh authority
+ Quarantined --> SafelyDisposed: independent reconciliation recorded
+ SafelyDisposed --> [*]: close this attempt
  Committed --> [*]
+ note right of SafelyDisposed
+  Further work requires a fresh scoped intent and claim
+  with fresh approval where required
+ end note
 ```
 
 ## Read and transfer
@@ -136,7 +157,9 @@ sequenceDiagram
  participant C as S2 Control
  participant B as S4 Broker
  participant R as S5 Runner
+ R->>C: Request fenced phase claim
  C->>C: Persist intent and acquire permit
+ C-->>R: Fenced claim
  R->>B: Issue request with claim and audience
  B->>C: Verify phase, lease, rights and quarantine
  C-->>B: Scoped authorization or denial
@@ -155,11 +178,28 @@ flowchart LR
  C[S2 atomic outcome and outbox] --> P[S6 claims event ID]
  P --> D{Destination result}
  D -->|Success| A[Acknowledge event ID]
- D -->|Failure or lost reply| R[Bounded retry or dead-letter]
+ D -->|Retryable failure or lost reply| R[Bounded retry]
  R --> P
+ D -->|Exhausted or permanent failure| L[Dead-letter for explicit operator disposition]
 ```
 
 Delivery may duplicate; consumers deduplicate when supported. S2 remains the source of truth and direct read remains available when S6 is paused.
+
+## Retention and deletion: O7 / C6
+
+```mermaid
+flowchart TD
+ A[S2 reserves durable eligibility and blocks new references] --> B{Recheck holds and protected references}
+ B -->|Hold or protected reference| H[Cancel or defer deletion and preserve object]
+ B -->|Eligible| C[S3 deletes exact object version]
+ C --> D{Direct origin confirms deletion?}
+ D -->|No or unknown| U[Leave unsettled and retry readback or deletion]
+ D -->|Yes| E[S2 durably acknowledges deletion receipt]
+ C -->|Crash after delete before acknowledgment| R[Restart with durable eligibility claim]
+ R --> D
+```
+
+An unverifiable delete or newly discovered hold cannot settle. Rechecks, reservations and deletion protocol must prevent new references and coordinate holds throughout the operation; if that invariant cannot be guaranteed, do not delete. A direct origin readback is required before durable acknowledgment, including after restart.
 
 ## Recovery and restore
 
