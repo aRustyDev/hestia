@@ -1,6 +1,6 @@
 # Civ n architecture decision records
 
-Status index derived from accepted roadmap `a6db6582fd456745ae70bb1e72fce9012cacbfaa` and task graph `2eb645b09bc300b6601924dc1c9a58066440e680`. These are reviewed design directions and open qualifications. They are not evidence of human deployment approval, hosted operation or provider effects. Owners are functions and named people remain unassigned.
+Status index derived from accepted roadmap `a6db6582fd456745ae70bb1e72fce9012cacbfaa` and task graph `2eb645b09bc300b6601924dc1c9a58066440e680`. These are reviewed design directions and open qualifications. They are not evidence of human deployment approval, hosted operation or provider effects. Owners are functions and named people remain unassigned. No prior decision is superseded by these records. Missing qualification remains a block or explicit exclusion, not an approval.
 
 Existing identifiers remain unchanged. The revised seams **D1 decision** means one writer per workspace. The data lineage table **D1 hop** means its first synthetic data-flow step. **Cloudflare D1** means the database product. C1–C8 are contracts and PC1–PC5 are provisional portfolio interfaces, not new decisions.
 
@@ -34,7 +34,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C1, C8. [T00](../tasks/index.md#t00) · [W-poc](../tasks/index.md#w-poc) · [T-oracle](../tasks/index.md#t-oracle) · [W-prototype](../tasks/index.md#w-prototype) · [W-mvp](../tasks/index.md#w-mvp). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-02"></a>
 ## ADR-02 Authority and placement
@@ -49,7 +48,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C1, C3, C8. [T-hosted-preflight](../tasks/index.md#t-hosted-preflight) · [T-startup](../tasks/index.md#t-startup) · [T-handoff](../tasks/index.md#t-handoff) · [T-live](../tasks/index.md#t-live). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-03"></a>
 ## ADR-03 Plan command and current read
@@ -60,11 +58,10 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Alternatives and consequences**  An unguarded batch or post-commit check cannot restore atomicity. Plan completion is not apply approval. Control atomically guards epoch, phase, generation, lease, source, engine, head and attested seal while recording result, receipt and outbox. Plan-only leaves head unchanged. Reads recheck current object authorization and return exact sealed bytes.
 
-**Activation, fallback and revisit**  Qualify the actual hosted losing predicate inside the authority transaction with no change to head, history, phase, receipt or outbox. Revisit wire formats through conformance review.
+**Activation, fallback and revisit**  For [W-mvp](../tasks/index.md#w-mvp), an authorized isolated controlled interleaving or qualified store-level fixture must observe the losing C8 predicate affect zero rows inside the actual Cloudflare D1 transaction. An independent scoped reader compares head, history, phase, receipt and outbox before and after and verifies no loser write. Front-door rejection is insufficient. Another sole authority requires equivalent transactional evidence. Revisit wire formats through conformance review.
 
 **Trace**  C1, C8. [W-poc](../tasks/index.md#w-poc) · [W-prototype](../tasks/index.md#w-prototype) · [W-mvp](../tasks/index.md#w-mvp) · [T-startup](../tasks/index.md#t-startup). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-04"></a>
 ## ADR-04 Protected transfer and bearer access
@@ -79,7 +76,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C2, C8. [W-mvp](../tasks/index.md#w-mvp) · [T-retention](../tasks/index.md#t-retention). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-05"></a>
 ## ADR-05 Linux execution and grant custody
@@ -94,7 +90,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C1, C4. [T-hosted-preflight](../tasks/index.md#t-hosted-preflight) · [T-startup](../tasks/index.md#t-startup) · [T-effect](../tasks/index.md#t-effect). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-06"></a>
 ## ADR-06 Guarded apply and live activation
@@ -103,13 +98,12 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Context and rationale**  Apply requires current rights and source, a human approval bound to exact plan, engine, lineage, head and generation, an active claim, permit and grant.
 
-**Alternatives and consequences**  Automatic retry after a possible provider effect is rejected. A synthetic plan or rehearsal never transfers authority or credentials to production. The state commit atomically guards epoch, phase, lease, seal, head, serial and lineage with history, receipt and outbox. Hosted C3 losing zero-row predicate must be observed inside the transaction with no writes.
+**Alternatives and consequences**  Automatic retry after a possible provider effect is rejected. A synthetic plan or rehearsal never transfers authority or credentials to production. The state commit atomically guards epoch, phase, lease, seal, head, serial and lineage with history, receipt and outbox. For [T-effect](../tasks/index.md#t-effect), an authorized isolated controlled interleaving or qualified store-level fixture must observe the losing C3 predicate affect zero rows inside the actual Cloudflare D1 transaction. An independent scoped reader compares head, history, phase, receipt and outbox before and after and verifies no loser write. Front-door rejection is insufficient. Another sole authority requires equivalent transactional evidence.
 
-**Activation, fallback and revisit**  Activate separately per workspace, provider and account after plan, effect, startup, security and recovery gates. Unknown ownership blocks activation and native ownership requires the fenced handoff.
+**Activation, fallback and revisit**  [T-effect](../tasks/index.md#t-effect) follows [G-mvp](../tasks/index.md#g-mvp) and requires a separately authorized disposable account, operation and credentials. [T-live](../tasks/index.md#t-live) requires [G-production](../tasks/index.md#g-production), T-effect and guarded [T-retention](../tasks/index.md#t-retention), plus independent security and recovery owner approval. Resolve workspace ownership fail-closed and require [T-handoff](../tasks/index.md#t-handoff) for an existing native-owned workspace. Separately activate each workspace, provider and account, then obtain current human approval for each run.
 
 **Trace**  C1, C2, C3, C4. [T-effect](../tasks/index.md#t-effect) · [T-live](../tasks/index.md#t-live) · [T-handoff](../tasks/index.md#t-handoff). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-07"></a>
 ## ADR-07 Recovery quarantine and restore
@@ -124,7 +118,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C3, C4, C8. [T-effect](../tasks/index.md#t-effect) · [T-startup](../tasks/index.md#t-startup) · [T-live](../tasks/index.md#t-live) · [T-handoff](../tasks/index.md#t-handoff). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-08"></a>
 ## ADR-08 Events retention and copies
@@ -135,11 +128,10 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Alternatives and consequences**  Optional Workflows, Queues and K2 are not authority. KV is only a disposable public-safe projection. Delivery must handle duplicate IDs, acknowledgments and DLQ. Direct origin verification and delete-before-ack recovery are required. Client copies, backups, PITR, keys and exports retain independent custody.
 
-**Activation, fallback and revisit**  Automatic retention has no approved task or release gate. Continue exclusion until separately reviewed race, restart, owner and activation work exists. A 404 is only scoped readback.
+**Activation, fallback and revisit**  [T-delivery](../tasks/index.md#t-delivery) qualifies a scoped delivery path and does not authorize any particular product or orchestrator. Workflows, Queues and K2 each require an assigned accountable owner and separately reviewed activation scope and evidence, otherwise remain excluded. Mandatory transactional outbox and polling remain available. Automatic retention has no approved task or release gate. Continue exclusion until separately reviewed race, restart, owner and activation work exists. A 404 is only scoped readback.
 
 **Trace**  C5, C6. [T-delivery](../tasks/index.md#t-delivery) · [T-retention](../tasks/index.md#t-retention) · [T-retire](../tasks/index.md#t-retire). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-09"></a>
 ## ADR-09 Stage operations and self-service
@@ -154,7 +146,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C1, C2, C4, C8. [T00](../tasks/index.md#t00) · [T-hosted-preflight](../tasks/index.md#t-hosted-preflight) · [T-measure](../tasks/index.md#t-measure) · [T-startup](../tasks/index.md#t-startup). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-10"></a>
 ## ADR-10 VCS and compatibility extensions
@@ -169,7 +160,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C7. [T-oracle](../tasks/index.md#t-oracle) · [T-vcs](../tasks/index.md#t-vcs). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-11"></a>
 ## ADR-11 Worker language and runtime
@@ -184,7 +174,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  C1, C2, C3, C4, C8. [T-measure](../tasks/index.md#t-measure) · [T-runtime](../tasks/index.md#t-runtime). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 <a id="adr-12"></a>
 ## ADR-12 Portfolio integration
@@ -199,7 +188,6 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 
 **Trace**  PC1, PC2, PC3, PC4, PC5. [T-pc1](../tasks/index.md#t-pc1) · [T-pc2](../tasks/index.md#t-pc2) · [T-pc3](../tasks/index.md#t-pc3) · [T-pc4](../tasks/index.md#t-pc4) · [T-pc5](../tasks/index.md#t-pc5). [Pinned evidence](../sources.md).
 
-**Conflicts**  No prior decision is superseded by this record. Any missing qualification remains a block or explicit exclusion, not an approval.
 
 ## Evidence and unresolved decisions
 
