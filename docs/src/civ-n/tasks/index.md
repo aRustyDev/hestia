@@ -888,10 +888,11 @@ Status: proposed, unexecuted. [Authoritative machine-readable graph](graph.json)
 - Kill before/during/after effect, independently fence/revoke or demonstrate expiry, settle in-flight calls, inspect provider inventory and engine state, protect sealed state and record C3 receipt or quarantine. This is not core MVP exit.
 - Unknown effect quarantines the same workspace and denies new work, issuance and publication until independent reconciliation; plan-only may continue only in separately qualified clean workspaces.
 - Before provider effect verify C3 binding to approved engine, lineage, head, generation and exact protected seal, and current rights/source/lease. Race guarded transaction against stale writer: one winner, loser leaves head/history/phase/receipt/outbox unchanged. Commit-before-lost-reply returns original receipt by operation ID and digest without reissuing effect.
+- Before effect qualification, force the losing C3 predicate to execute as zero rows inside the actual D1 authority transaction using an authorized isolated controlled interleaving or qualified store-level fixture. Independently compare head, history, phase, receipt and outbox with pre-attempt state and prove no loser write. Early API rejection does not count; alternative sole authority needs equivalent transactional evidence.
 
 **Requirements:** R3, R5, R6, O3, O5, O6, C1, C2, C3, C4 · **Decision:** D1
 
-**Permissions:** P9 isolated job workload identity; P8 disposable provider issuer; P12 independent recovery operator; P8 disposable provider issuer; P12 independent recovery operator. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
+**Permissions:** P9 isolated job workload identity; P8 disposable provider issuer; P12 independent recovery operator; P8 disposable provider issuer; P12 independent recovery operator; P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox without writer, runner or provider mutation privilege. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
 
 **Evidence:** [flows.md](../workers/flows.md) · [index.md](../stages/index.md)
 
@@ -1980,9 +1981,9 @@ Status: proposed, unexecuted. [Authoritative machine-readable graph](graph.json)
 - Replay same operation ID and digest after lost reply returns original receipt; changed digest conflicts. Reassigned stale same-head claim publishes nothing.
 - Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes.
 
-**Requirements:** R1, R3, O1, O3, C1 · **Decision:** D1
+**Requirements:** R1, R3, O1, O3, C1, C2, C8 · **Decision:** D1
 
-**Permissions:** P5 gateway scoped service call; P11 application scoped actor/action; P1 fixture developer; P11 synthetic test actors. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
+**Permissions:** P5 gateway scoped service call; P11 application scoped actor/action; P1 fixture developer; P11 synthetic test actors; P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox, with no mutation or runner grant; P11 scoped synthetic reviewer: current authorized plan read and exact-byte comparison, distinct from P9 runner and P6 writer. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
 
 **Evidence:** [sources.md](../sources.md) · [index.md](../stages/index.md)
 
@@ -2005,9 +2006,9 @@ Status: proposed, unexecuted. [Authoritative machine-readable graph](graph.json)
 - Replay same operation ID and digest after lost reply returns original receipt; changed digest conflicts. Reassigned stale same-head claim publishes nothing.
 - Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes.
 
-**Requirements:** R1, R3, O1, O3, C1 · **Decision:** D1
+**Requirements:** R1, R3, O1, O3, C1, C2, C8 · **Decision:** D1
 
-**Permissions:** P5 gateway scoped service call; P11 application scoped actor/action; P1 fixture developer; P11 synthetic test actors. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
+**Permissions:** P5 gateway scoped service call; P11 application scoped actor/action; P1 fixture developer; P11 synthetic test actors; P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox, with no mutation or runner grant; P11 scoped synthetic reviewer: current authorized plan read and exact-byte comparison, distinct from P9 runner and P6 writer. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
 
 **Evidence:** [sources.md](../sources.md) · [index.md](../stages/index.md)
 
@@ -2029,10 +2030,11 @@ Status: proposed, unexecuted. [Authoritative machine-readable graph](graph.json)
 - Run actual assembled S1–S5 plan: concurrent C8 completions yield one deterministic legal winner and exact loser no-write readbacks of head, history, phase, receipt and outbox.
 - Replay same operation ID and digest after lost reply returns original receipt; changed digest conflicts. Reassigned stale same-head claim publishes nothing.
 - Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes.
+- For D1 C8, use an authorized isolated fixture and controlled interleaving or qualified store-level fixture to observe the losing zero-row guard predicate inside the real authority transaction. Compare head, history, phase, receipt and outbox against pre-attempt authoritative state and prove no loser write. Front-door stale rejection or serialized pre-validation does not satisfy this witness. A selected alternative sole authority requires equivalent observed transactional guard-failure and no-write evidence.
 
-**Requirements:** R1, R3, O1, O3, C1 · **Decision:** D1
+**Requirements:** R1, R3, O1, O3, C1, C2, C8 · **Decision:** D1
 
-**Permissions:** P5 gateway scoped service call; P11 application scoped actor/action; P1 fixture developer; P11 synthetic test actors. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
+**Permissions:** P5 gateway scoped service call; P11 application scoped actor/action; P1 fixture developer; P11 synthetic test actors; P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox, with no mutation or runner grant; P11 scoped synthetic reviewer: current authorized plan read and exact-byte comparison, distinct from P9 runner and P6 writer. Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.
 
 **Evidence:** [sources.md](../sources.md) · [index.md](../stages/index.md)
 

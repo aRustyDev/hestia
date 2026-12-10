@@ -1934,7 +1934,8 @@
         "Only after explicit isolated account/operation approval and plan/isolation gates, record fresh claim, intent, permit and provider grant; execute exact approved synthetic plan in disposable scope.",
         "Kill before/during/after effect, independently fence/revoke or demonstrate expiry, settle in-flight calls, inspect provider inventory and engine state, protect sealed state and record C3 receipt or quarantine. This is not core MVP exit.",
         "Unknown effect quarantines the same workspace and denies new work, issuance and publication until independent reconciliation; plan-only may continue only in separately qualified clean workspaces.",
-        "Before provider effect verify C3 binding to approved engine, lineage, head, generation and exact protected seal, and current rights/source/lease. Race guarded transaction against stale writer: one winner, loser leaves head/history/phase/receipt/outbox unchanged. Commit-before-lost-reply returns original receipt by operation ID and digest without reissuing effect."
+        "Before provider effect verify C3 binding to approved engine, lineage, head, generation and exact protected seal, and current rights/source/lease. Race guarded transaction against stale writer: one winner, loser leaves head/history/phase/receipt/outbox unchanged. Commit-before-lost-reply returns original receipt by operation ID and digest without reissuing effect.",
+        "Before effect qualification, force the losing C3 predicate to execute as zero rows inside the actual D1 authority transaction using an authorized isolated controlled interleaving or qualified store-level fixture. Independently compare head, history, phase, receipt and outbox with pre-attempt state and prove no loser write. Early API rejection does not count; alternative sole authority needs equivalent transactional evidence."
       ],
       "cleanup_before": [
         "Inventory job identity, image, workspace, volumes, egress, grants and independent fence."
@@ -1983,7 +1984,8 @@
         "P8 disposable provider issuer",
         "P12 independent recovery operator",
         "P8 disposable provider issuer",
-        "P12 independent recovery operator"
+        "P12 independent recovery operator",
+        "P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox without writer, runner or provider mutation privilege"
       ],
       "retirement_task": "RET-T-effect",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
@@ -4244,7 +4246,9 @@
         "R3",
         "O1",
         "O3",
-        "C1"
+        "C1",
+        "C2",
+        "C8"
       ],
       "evidence": [
         "../sources.md",
@@ -4262,7 +4266,9 @@
         "P5 gateway scoped service call",
         "P11 application scoped actor/action",
         "P1 fixture developer",
-        "P11 synthetic test actors"
+        "P11 synthetic test actors",
+        "P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox, with no mutation or runner grant",
+        "P11 scoped synthetic reviewer: current authorized plan read and exact-byte comparison, distinct from P9 runner and P6 writer"
       ],
       "retirement_task": null,
       "replacement_condition": null,
@@ -4301,7 +4307,9 @@
         "R3",
         "O1",
         "O3",
-        "C1"
+        "C1",
+        "C2",
+        "C8"
       ],
       "evidence": [
         "../sources.md",
@@ -4319,7 +4327,9 @@
         "P5 gateway scoped service call",
         "P11 application scoped actor/action",
         "P1 fixture developer",
-        "P11 synthetic test actors"
+        "P11 synthetic test actors",
+        "P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox, with no mutation or runner grant",
+        "P11 scoped synthetic reviewer: current authorized plan read and exact-byte comparison, distinct from P9 runner and P6 writer"
       ],
       "retirement_task": null,
       "replacement_condition": null,
@@ -4341,7 +4351,8 @@
       "acceptance": [
         "Run actual assembled S1\u2013S5 plan: concurrent C8 completions yield one deterministic legal winner and exact loser no-write readbacks of head, history, phase, receipt and outbox.",
         "Replay same operation ID and digest after lost reply returns original receipt; changed digest conflicts. Reassigned stale same-head claim publishes nothing.",
-        "Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes."
+        "Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes.",
+        "For D1 C8, use an authorized isolated fixture and controlled interleaving or qualified store-level fixture to observe the losing zero-row guard predicate inside the real authority transaction. Compare head, history, phase, receipt and outbox against pre-attempt authoritative state and prove no loser write. Front-door stale rejection or serialized pre-validation does not satisfy this witness. A selected alternative sole authority requires equivalent observed transactional guard-failure and no-write evidence."
       ],
       "cleanup_before": [
         "Inventory scoped resources, owners, holds and inverse operation before starting."
@@ -4358,7 +4369,9 @@
         "R3",
         "O1",
         "O3",
-        "C1"
+        "C1",
+        "C2",
+        "C8"
       ],
       "evidence": [
         "../sources.md",
@@ -4376,7 +4389,9 @@
         "P5 gateway scoped service call",
         "P11 application scoped actor/action",
         "P1 fixture developer",
-        "P11 synthetic test actors"
+        "P11 synthetic test actors",
+        "P4 independent scoped evidence reader: read authoritative fixture head, history, phase, receipt and outbox, with no mutation or runner grant",
+        "P11 scoped synthetic reviewer: current authorized plan read and exact-byte comparison, distinct from P9 runner and P6 writer"
       ],
       "retirement_task": null,
       "replacement_condition": null,
