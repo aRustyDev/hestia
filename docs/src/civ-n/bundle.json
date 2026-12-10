@@ -27,6 +27,8 @@
     "workers/flows.md",
     "data-permissions/index.md",
     "data-permissions/data.md",
-    "data-permissions/permissions.md"
+    "data-permissions/permissions.md",
+    "runtime/index.md",
+    "runtime/measurement.md"
   ]
 }

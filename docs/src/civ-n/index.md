@@ -49,3 +49,7 @@ Healthy measures progress or liveness; Ready means admission of the specified wo
 ### Phase 5 inventories
 
 [Data lineage, copies and permissions](data-permissions/index.md) trace the proposed synthetic workspace and identify future qualification and cleanup evidence.
+
+### Phase 6 runtime assessment
+
+[Runtime options and paired qualification](runtime/index.md) compare role-stage choices without assuming performance improvements or changing the Linux execution and authority boundaries.

@@ -1,0 +1,27 @@
+# Paired runtime qualification protocol
+
+[Runtime assessment](index.md) · [data and permissions](../data-permissions/index.md) · [cleanup](../data-permissions/data.md#cleanup-tasks-and-retained-evidence). This is a future test design, not a result or authorization to deploy. Use only synthetic data and separately authorized, self-service fixture resources; if hosted permissions, metrics, limits or region are unavailable, run the local fixture and label the lower evidence scope.
+
+## Reproducible paired setup
+
+1. Pin source revisions, lockfiles, Node/TS, Rust toolchain and target, workers-rs, generated glue, compiler flags, wasm-opt, CLI, compatibility date/flags, Linux runner image and synthetic provider hashes. Record role-specific build and deployed digests, storage contents, backend topology, account class, quotas, data jurisdiction, deployment region/colo, sampling and actual bindings. Never embed keys in the report.
+2. Give each variant separate synthetic workspace and matching backend contents, storage constraints and request sequences. Use randomized interleaved blocks, repeated windows, single-user and concurrent load. Separate local kernel microbenchmark, local integration and authorized hosted end-to-end results. Record environmental differences and external I/O rather than assuming identical latency.
+3. Predeclare operation-specific SLO, smallest practical gain, budgets for correctness, CPU, tail, size, memory and operating cost, sufficient sample count and uncertainty. No thresholds are accepted yet. Compare with simpler TS and existing private native reference; remote I/O and extra copying may erase kernel gains.
+
+## Correctness, security and failures before timing
+
+Compare exact output bytes, authorization, statuses, errors, receipt identities and side effects, including denials, with the same synthetic inputs. Exercise invalid and oversized input, UTF-8 boundaries, randomized chunking, truncation, incompressible bytes, slow consumers, backpressure, cancellation and trap/OOM. Include stage replacement and bad seal, replay same/different payload, lost replies, stale/wrong-tenant generation and same-head races, revoked access, uncertain provider effect and restore with missing evidence. Check C2/C3/C4/C8 invariants and that a failed candidate does not publish partial success, leak logs or retry provider effects.
+
+Seed synthetic markers in request buffers, pooled arenas, temp files and errors; reset or discard memory and verify the next concurrent or subsequent synthetic request cannot retrieve them. Check secrets and PII cannot cross an unapproved binding, kernel import, host/native process, log or trace. Compare privileges and explicitly deny extra access. Stop and reject any candidate with a marker leak, weakened guard, unbounded allocation, missing binding or unrecoverable evidence, regardless of speed. Cryptographic operations require audited implementations and equivalent key custody; no custom crypto benchmark shortcuts.
+
+## Workloads and metrics
+
+Exercise small control commands, bursts of same-workspace contention, large synthetic configuration/plan/state streams, fragmented and incompressible data, parallel slow consumers, errors and idempotent replays. Fix concurrency and payload distributions. Record client monotonic time to first byte and completion, bytes, throughput, p50/p95/p99 wall and platform CPU where available, failures/timeouts/OOMs, storage calls, retries, queue age and helper RPC bytes/time. Separate runner queue/start/phase time from control timing.
+
+Measure raw and compressed deployment size including glue, Wasm bytes, network upload/transfer and count/size of host buffer, linear-memory, output-buffer, process and storage copies. Enforce allocation and expansion ceilings and preserve incremental streaming/backpressure. Smaller Wasm binary does not prove smaller data transfer; boundary copies may dominate CPU savings.
+
+Distinguish deploy/startup validation from first external request per fresh version and warm requests. First observed request is only a proxy and does not prove a cold isolate. Local heap snapshots, linear-memory pages/peak allocation and native RSS at matching parallelism are proxies, not per-request production-isolate memory. Report observed platform limit errors, unavailable measurements, sample counts, variation and intervals; do not claim p99 without adequate samples. Preserve commands, redacted fixture manifest, version and digest, grant/placement evidence, inputs, failures and measurement scope. Promote only repeated, materially useful improvements within uncertainty and predeclared regression budgets.
+
+## Bootstrap, teardown and held evidence
+
+Before: inventory and label disposable fixture resources, owners, budgets, data locations, holds and all copies; use short-lived scoped identities and verify positive/negative permissions. During: freeze dispatch and issuance before cleanup, stop jobs, independently settle unknown effects or preserve quarantine and evidence under a named owner; drain delivery, abort incomplete multipart uploads, and remove only eligible stages/seals under C6. After: revoke credentials, remove routes/resources, verify direct origin listings/GET and old-principal denial, and retain redacted results and scope. Track PITR, telemetry, backups, external copies and deadlines separately. Never delete active forensic evidence to complete a benchmark; absence from an API alone does not prove physical erasure.
