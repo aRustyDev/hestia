@@ -24,6 +24,9 @@
     "workers/broker.md",
     "workers/runner.md",
     "workers/delivery.md",
-    "workers/flows.md"
+    "workers/flows.md",
+    "data-permissions/index.md",
+    "data-permissions/data.md",
+    "data-permissions/permissions.md"
   ]
 }
