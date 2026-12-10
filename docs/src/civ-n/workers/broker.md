@@ -1,0 +1,11 @@
+# S4 Broker
+
+**Scope and evidence.** Issues C4 credentials only after S2 has durably recorded phase intent and acquired permits. It owns issuer-key use and issuance audit, not run state. Initial lane uses synthetic credentials; live provider issuance remains gated. See [product qualifications](../sources.md#official-provider-evidence-and-qualification-grid).
+
+**Entrypoints and permission.** Private Issue accepts authenticated, audience-scoped request naming tenant, workspace, run, active phase, claim/grant generation and expiry; independently consult S2 for current permission, lease and quarantine. S4 alone has issuer-key binding and only necessary provider permissions. Deny unclaimed, revoked, expired, wrong-audience or quarantined requests. Exact identity mechanism, issuer, key custody, grant format, max lifetime and provider scope remain decisions.
+
+**Failure and settlement.** Persist non-secret issuance identity and outcome before releasing usable credentials. Idempotent requests return the established issuance receipt or explicit conflict; a lost response cannot silently create uncontrolled overlapping authority. A revoked application token does not revoke an already issued provider session. On uncertain apply, stop issuance, independently revoke provider grants or demonstrate expiry, settle in-flight calls and reconcile actual objects before new ownership. No automatic retry of external effects.
+
+**Runtime and observability.** Healthy: issuer responds. Ready: issuer and keys, policy, expiry, revocation and S2 checks pass. Backpressure when permit/issuer state is unknown; timeouts, capacity and quotas are not selected. Audit issuance ID, principal, scope class, generation, expiry and denial reason without token bytes; restrict retention and access.
+
+**Deploy and cleanup.** Bootstrap synthetic issuer and rotate/revoke test principals. Test old principal denial, key rotation and recovery of retained encrypted data with authorized fresh principal. Freeze issuance during rollback; expire or revoke sessions independently and verify readback before retiring secrets. Historical decryption must be retained only under controlled recovery policy; actual provider revocation guarantees are unverified.

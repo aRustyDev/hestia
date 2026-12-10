@@ -41,3 +41,7 @@ Healthy measures progress or liveness; Ready means admission of the specified wo
 
 <a id="svc-delivery"></a>
 **S6 Delivery:** Healthy: outbox poller progresses. Ready: durable event claims and destination configuration work; paused delivery does not block authority or imply event delivery.
+
+### Phase 4 specifications
+
+[Worker and companion role specifications and flows](workers/index.md) define the proposed contracts, operating conditions and failure handling. They remain design documents; no live resources or effects were exercised.

@@ -16,6 +16,14 @@
     "deployment.html",
     "boundaries.html",
     "blocks.html",
-    "blueprint.html"
+    "blueprint.html",
+    "workers/index.md",
+    "workers/gateway.md",
+    "workers/control.md",
+    "workers/transfer.md",
+    "workers/broker.md",
+    "workers/runner.md",
+    "workers/delivery.md",
+    "workers/flows.md"
   ]
 }
