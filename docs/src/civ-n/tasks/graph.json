@@ -12,7 +12,9 @@
       "depends_on": [],
       "acceptance": [
         "Pin revisions, lockfiles, synthetic W/C/H and Linux image; inventory ownership, baseline, isolated workspace, separate fixture state, credentials, holds, inverse operations and redacted evidence escrow.",
-        "Verify local setup and denial without hosted access; no prior stage receipt required."
+        "Verify local setup and denial without hosted access; no prior stage receipt required.",
+        "Fixture developer produces release-scope matrix identifying enabled and excluded routes, engine, credentials, actor and environment; independent operator verifies it before local components consume it.",
+        "Escrow exact file paths and hashes for source/config, image, receipts, rollback image and sanitized evidence in a separate owned local directory with hold deadline. Rehearse rollback/fence and independent readback before integrated PoC witness; no hosted account or portfolio service is required."
       ],
       "cleanup_before": [
         "Inventory scoped resources, owners, holds and inverse operation before starting."
@@ -49,11 +51,15 @@
         "P6 sole control metadata writer",
         "P11 application scoped actor/action",
         "P1 developer local fixture",
+        "P2 CI synthetic build",
+        "P1 developer local fixture",
         "P2 CI synthetic build"
       ],
       "retirement_task": "RET-T00",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Prototype fixture owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-poc-s1",
@@ -103,7 +109,9 @@
       ],
       "retirement_task": "RET-T-poc-s1",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Prototype fixture owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-poc-s2",
@@ -160,7 +168,9 @@
       ],
       "retirement_task": "RET-T-poc-s2",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Prototype fixture owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-poc-s3",
@@ -210,7 +220,9 @@
       ],
       "retirement_task": "RET-T-poc-s3",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Prototype fixture owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-poc-s4",
@@ -260,7 +272,9 @@
       ],
       "retirement_task": "RET-T-poc-s4",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Prototype fixture owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-poc-s5",
@@ -310,7 +324,9 @@
       ],
       "retirement_task": "RET-T-poc-s5",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Prototype fixture owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-poc-s6",
@@ -321,8 +337,7 @@
         "T00"
       ],
       "acceptance": [
-        "Verify S2 polling remains usable and delivery is non-authoritative; optional sink requires separate activation.",
-        "Prove exact sealed result and unchanged state head H; no live effect."
+        "Verify polling-only path and absence of sink deployment, principal and domain write; optional delivery requires T-delivery."
       ],
       "cleanup_before": [
         "Inventory scoped resources, owners, holds and inverse operation before starting."
@@ -345,19 +360,17 @@
       ],
       "issue_urls": [],
       "disposition": "deferred verification",
-      "temporary_resources": [
-        "poc delivery fixture or deployment"
-      ],
+      "temporary_resources": [],
       "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
       "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
       "decision_ids": [
         "D1"
       ],
       "permissions": [
-        "P10 delivery scoped event/sink"
+        "P4 scoped observer of S2 polling; no sink principal"
       ],
-      "retirement_task": "RET-T-poc-s6",
-      "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
+      "retirement_task": null,
+      "replacement_condition": null,
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
@@ -371,7 +384,8 @@
         "T-poc-s3",
         "T-poc-s4",
         "T-poc-s5",
-        "T-poc-s6"
+        "T-poc-s6",
+        "W-poc"
       ],
       "acceptance": [
         "Independent stage owner accepts only scoped evidence for all six cells; optional sink and effect rehearsal are not core prerequisites.",
@@ -481,7 +495,9 @@
       ],
       "retirement_task": "RET-T-prototype-s1",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP hosted qualification owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-prototype-s2",
@@ -550,7 +566,9 @@
       ],
       "retirement_task": "RET-T-prototype-s2",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP hosted qualification owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-prototype-s3",
@@ -600,7 +618,9 @@
       ],
       "retirement_task": "RET-T-prototype-s3",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP hosted qualification owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-prototype-s4",
@@ -650,7 +670,9 @@
       ],
       "retirement_task": "RET-T-prototype-s4",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP hosted qualification owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-prototype-s5",
@@ -712,7 +734,9 @@
       ],
       "retirement_task": "RET-T-prototype-s5",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP hosted qualification owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-prototype-s6",
@@ -723,8 +747,7 @@
         "G-poc"
       ],
       "acceptance": [
-        "Verify S2 polling remains usable and delivery is non-authoritative; optional sink requires separate activation.",
-        "Compare current-native oracle and candidate; inject kill, lost reply and partial restore with fixture-only effect evidence."
+        "Verify polling-only path and absence of sink deployment, principal and domain write; optional delivery requires T-delivery."
       ],
       "cleanup_before": [
         "Inventory scoped resources, owners, holds and inverse operation before starting."
@@ -747,19 +770,17 @@
       ],
       "issue_urls": [],
       "disposition": "deferred verification",
-      "temporary_resources": [
-        "prototype delivery fixture or deployment"
-      ],
+      "temporary_resources": [],
       "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
       "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
       "decision_ids": [
         "D1"
       ],
       "permissions": [
-        "P10 delivery scoped event/sink"
+        "P4 scoped observer of S2 polling; no sink principal"
       ],
-      "retirement_task": "RET-T-prototype-s6",
-      "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
+      "retirement_task": null,
+      "replacement_condition": null,
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
@@ -774,7 +795,8 @@
         "T-prototype-s4",
         "T-prototype-s5",
         "T-prototype-s6",
-        "T-oracle"
+        "T-oracle",
+        "W-prototype"
       ],
       "acceptance": [
         "Independent stage owner accepts only scoped evidence for all six cells; optional sink and effect rehearsal are not core prerequisites.",
@@ -873,7 +895,9 @@
       ],
       "retirement_task": "RET-T-mvp-s1",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP plan reviewer or independent rehearsal recovery owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-mvp-s2",
@@ -931,7 +955,9 @@
       ],
       "retirement_task": "RET-T-mvp-s2",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP plan reviewer or independent rehearsal recovery owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-mvp-s3",
@@ -982,7 +1008,9 @@
       ],
       "retirement_task": "RET-T-mvp-s3",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP plan reviewer or independent rehearsal recovery owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-mvp-s4",
@@ -1033,7 +1061,9 @@
       ],
       "retirement_task": "RET-T-mvp-s4",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP plan reviewer or independent rehearsal recovery owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-mvp-s5",
@@ -1084,7 +1114,9 @@
       ],
       "retirement_task": "RET-T-mvp-s5",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP plan reviewer or independent rehearsal recovery owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-mvp-s6",
@@ -1096,8 +1128,7 @@
         "T-hosted-preflight"
       ],
       "acceptance": [
-        "Verify S2 polling remains usable and delivery is non-authoritative; optional sink requires separate activation.",
-        "Rebuild fresh hosted environment, verify private bindings, entitlement, origin readback, isolated pool and scoped denials."
+        "Verify polling-only path and absence of sink deployment, principal and domain write; optional delivery requires T-delivery."
       ],
       "cleanup_before": [
         "Inventory scoped resources, owners, holds and inverse operation before starting."
@@ -1120,19 +1151,17 @@
       ],
       "issue_urls": [],
       "disposition": "deferred verification",
-      "temporary_resources": [
-        "mvp delivery fixture or deployment"
-      ],
+      "temporary_resources": [],
       "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
       "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
       "decision_ids": [
         "D1"
       ],
       "permissions": [
-        "P10 delivery scoped event/sink"
+        "P4 scoped observer of S2 polling; no sink principal"
       ],
-      "retirement_task": "RET-T-mvp-s6",
-      "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
+      "retirement_task": null,
+      "replacement_condition": null,
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
@@ -1148,7 +1177,10 @@
         "T-mvp-s5",
         "T-mvp-s6",
         "T-hosted-preflight",
-        "T-measure"
+        "T-measure",
+        "W-mvp",
+        "T-retention",
+        "T-oracle"
       ],
       "acceptance": [
         "Independent stage owner accepts only scoped evidence for all six cells; optional sink and effect rehearsal are not core prerequisites.",
@@ -1246,7 +1278,9 @@
       ],
       "retirement_task": "RET-T-production-s1",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-production-s2",
@@ -1303,7 +1337,9 @@
       ],
       "retirement_task": "RET-T-production-s2",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-production-s3",
@@ -1353,7 +1389,9 @@
       ],
       "retirement_task": "RET-T-production-s3",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-production-s4",
@@ -1403,7 +1441,9 @@
       ],
       "retirement_task": "RET-T-production-s4",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-production-s5",
@@ -1453,7 +1493,9 @@
       ],
       "retirement_task": "RET-T-production-s5",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-production-s6",
@@ -1464,8 +1506,7 @@
         "G-mvp"
       ],
       "acceptance": [
-        "Verify S2 polling remains usable and delivery is non-authoritative; optional sink requires separate activation.",
-        "Before traffic test stale epoch and unavailable revocation; independently prove no grant, dispatch or effect and then fresh positive readiness."
+        "Verify polling-only path and absence of sink deployment, principal and domain write; optional delivery requires T-delivery."
       ],
       "cleanup_before": [
         "Inventory scoped resources, owners, holds and inverse operation before starting."
@@ -1488,19 +1529,17 @@
       ],
       "issue_urls": [],
       "disposition": "deferred verification",
-      "temporary_resources": [
-        "production delivery fixture or deployment"
-      ],
+      "temporary_resources": [],
       "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
       "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
       "decision_ids": [
         "D1"
       ],
       "permissions": [
-        "P10 delivery scoped event/sink"
+        "P4 scoped observer of S2 polling; no sink principal"
       ],
-      "retirement_task": "RET-T-production-s6",
-      "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
+      "retirement_task": null,
+      "replacement_condition": null,
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
@@ -1617,7 +1656,10 @@
         "https://github.com/aRustyDev/terrapod/issues/160"
       ],
       "disposition": "required",
-      "temporary_resources": [],
+      "temporary_resources": [
+        "local native oracle",
+        "scheduler shim"
+      ],
       "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
       "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
       "decision_ids": [
@@ -1627,11 +1669,15 @@
         "P5 gateway scoped service call",
         "P11 application scoped actor/action",
         "P1 fixture developer",
+        "P11 synthetic test actors",
+        "P1 fixture developer",
         "P11 synthetic test actors"
       ],
-      "retirement_task": null,
-      "replacement_condition": null,
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "retirement_task": "RET-T-oracle",
+      "replacement_condition": "Retain until T-measure hosted oracle replay accepts scoped redacted evidence or owner records abandonment; quarantine and holds override retirement.",
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "T-measure hosted oracle replay owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-hosted-preflight",
@@ -1643,7 +1689,8 @@
       ],
       "acceptance": [
         "Provision only resource and configuration capability in an authorized isolated environment, not a completed serving plan. Record account/tier, selectors, permission scopes, location, quotas, budget, separate IaC state, restore and teardown capability.",
-        "Create identity/state, metadata/store, private bindings, independently qualified isolated pool and gateway configuration in order. Role tasks prove serving behavior. Failed pool receives no dispatch or issuance. Native fallback remains sole owner of native W."
+        "Create identity/state, metadata/store, private bindings, independently qualified isolated pool and gateway configuration in order. Role tasks prove serving behavior. Failed pool receives no dispatch or issuance. Native fallback remains sole owner of native W.",
+        "Independent operator verifies self-service permission/placement/limit denials, restore and teardown plus actual rollback readbacks for each enabled hosted capability before admission; narrow or defer if Support is required."
       ],
       "cleanup_before": [
         "Inventory scoped resources, owners, holds and inverse operation before starting."
@@ -1686,11 +1733,15 @@
         "P6 sole control metadata writer",
         "P11 application scoped actor/action",
         "P3 bootstrap operator scoped management",
+        "P4 observer readback",
+        "P3 bootstrap operator scoped management",
         "P4 observer readback"
       ],
       "retirement_task": "RET-T-hosted-preflight",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP plan reviewer or independent rehearsal recovery owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-measure",
@@ -1708,7 +1759,8 @@
       ],
       "acceptance": [
         "Check exact correctness and denials first, then measure matched native/candidate workload with pinned inputs, image, environment and concurrency.",
-        "Report latency, contention, queue/runner, resource and cost scope, uncertainty and unavailable metrics; do not infer language improvement."
+        "Report latency, contention, queue/runner, resource and cost scope, uncertainty and unavailable metrics; do not infer language improvement.",
+        "Replay canonical current-native wire/phase oracle against exact hosted candidate and native revisions, preserving beta.7 verdict, separate state snapshot and interrupted-apply discrepancy as distinct evidence."
       ],
       "cleanup_before": [
         "Inventory job identity, image, workspace, volumes, egress, grants and independent fence."
@@ -1738,6 +1790,8 @@
       "permissions": [
         "P9 isolated job workload identity",
         "P4 scoped metrics observer",
+        "P9 isolated job identity",
+        "P4 scoped metrics observer",
         "P9 isolated job identity"
       ],
       "retirement_task": null,
@@ -1759,7 +1813,8 @@
       ],
       "acceptance": [
         "Before admitting production traffic restart with stale epoch and unavailable revocation evidence. Independently observe S1 deny, S2 withhold claim, S3 deny unauthorized transfer, S4 issue no grant, S5 dispatch no job/effect and S6 gain no authority.",
-        "Record per-role negative receipts and fresh positive readiness after valid rights and revocation evidence."
+        "Record per-role negative receipts and fresh positive readiness after valid rights and revocation evidence.",
+        "Separately drill partial restore: externally fence old owner, deny restored historical approvals and grants, reconcile protected artifacts and mint a fresh epoch before reopening affected workspace. Clean plan-only workspaces need neither migration nor provider effects."
       ],
       "cleanup_before": [
         "Inventory issuer, key versions, grant scopes and held sessions; establish independent revocation and synthetic-only scope."
@@ -1797,6 +1852,9 @@
       ],
       "permissions": [
         "P8 issuer scoped phase grant",
+        "P4 scoped observer",
+        "P8 issuer denial",
+        "P9 launcher denial",
         "P4 scoped observer",
         "P8 issuer denial",
         "P9 launcher denial"
@@ -1855,11 +1913,14 @@
       "permissions": [
         "P7 transfer stage/seal scoped bucket",
         "P13 retention eligibility and object deletion",
+        "P13 retention operator",
         "P13 retention operator"
       ],
       "retirement_task": "RET-T-retention",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "MVP plan reviewer or independent rehearsal recovery owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-effect",
@@ -1872,7 +1933,8 @@
       "acceptance": [
         "Only after explicit isolated account/operation approval and plan/isolation gates, record fresh claim, intent, permit and provider grant; execute exact approved synthetic plan in disposable scope.",
         "Kill before/during/after effect, independently fence/revoke or demonstrate expiry, settle in-flight calls, inspect provider inventory and engine state, protect sealed state and record C3 receipt or quarantine. This is not core MVP exit.",
-        "Unknown effect quarantines the same workspace and denies new work, issuance and publication until independent reconciliation; plan-only may continue only in separately qualified clean workspaces."
+        "Unknown effect quarantines the same workspace and denies new work, issuance and publication until independent reconciliation; plan-only may continue only in separately qualified clean workspaces.",
+        "Before provider effect verify C3 binding to approved engine, lineage, head, generation and exact protected seal, and current rights/source/lease. Race guarded transaction against stale writer: one winner, loser leaves head/history/phase/receipt/outbox unchanged. Commit-before-lost-reply returns original receipt by operation ID and digest without reissuing effect."
       ],
       "cleanup_before": [
         "Inventory job identity, image, workspace, volumes, egress, grants and independent fence."
@@ -1919,11 +1981,15 @@
       "permissions": [
         "P9 isolated job workload identity",
         "P8 disposable provider issuer",
+        "P12 independent recovery operator",
+        "P8 disposable provider issuer",
         "P12 independent recovery operator"
       ],
       "retirement_task": "RET-T-effect",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Independent rehearsal recovery reviewer; no production activation dependency",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-live",
@@ -1938,7 +2004,8 @@
       "acceptance": [
         "Independent security/recovery owners approve current workspace/provider/account scope and reconcile authority, grant, effect and startup evidence; record explicit live activation.",
         "Each run rechecks current rights, source/head and human approval of exact plan, durable intent and permit before issuance. Lost reply queries receipt by operation ID and original digest, never repeats effect. Unknown effect remains quarantined.",
-        "For a pre-existing native-owned workspace, T-handoff must pass before activation. Never claim native workspace from the plan gate alone."
+        "For a pre-existing native-owned workspace, T-handoff must pass before activation. Never claim native workspace from the plan gate alone.",
+        "For C1/C3 bind approval to engine, lineage, head, generation and exact seal, recheck current rights, source and lease at admission and claim. Verify commit-before-lost-reply by original ID/digest without provider replay."
       ],
       "cleanup_before": [
         "Inventory authority, epoch, claims, grants, provider inventory, protected bytes and independent fence."
@@ -1989,6 +2056,8 @@
         "P6 sole control metadata writer",
         "P11 application scoped actor/action",
         "P11 approver",
+        "P12 independent recovery operator",
+        "P11 approver",
         "P12 independent recovery operator"
       ],
       "retirement_task": null,
@@ -1997,7 +2066,8 @@
         {
           "when": "pre-existing native-owned workspace",
           "task": "T-handoff",
-          "required": true
+          "required": true,
+          "evaluation": "Fail closed on unknown workspace ownership. Evidence native ownership false or require passing T-handoff before activation."
         }
       ],
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
@@ -2052,11 +2122,14 @@
       "permissions": [
         "P6 sole control metadata writer",
         "P11 application scoped actor/action",
+        "P12 independent recovery operator",
         "P12 independent recovery operator"
       ],
       "retirement_task": "RET-T-handoff",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-vcs",
@@ -2091,7 +2164,10 @@
       ],
       "issue_urls": [],
       "disposition": "conditional",
-      "temporary_resources": [],
+      "temporary_resources": [
+        "VCS ingress fixture",
+        "webhook credential"
+      ],
       "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
       "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
       "decision_ids": [
@@ -2100,11 +2176,14 @@
       "permissions": [
         "P5 gateway scoped service call",
         "P11 application scoped actor/action",
+        "P14 signed VCS ingress",
         "P14 signed VCS ingress"
       ],
-      "retirement_task": null,
-      "replacement_condition": null,
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "retirement_task": "RET-T-vcs",
+      "replacement_condition": "Retain until VCS qualification owner and T-vcs acceptance accepts scoped redacted evidence or owner records abandonment; quarantine and holds override retirement.",
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "VCS qualification owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-delivery",
@@ -2148,11 +2227,14 @@
       ],
       "permissions": [
         "P10 delivery scoped event/sink",
+        "P10 delivery sink",
         "P10 delivery sink"
       ],
       "retirement_task": "RET-T-delivery",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-runtime",
@@ -2248,7 +2330,9 @@
       ],
       "retirement_task": "RET-T-pc1",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-pc2",
@@ -2300,7 +2384,9 @@
       ],
       "retirement_task": "RET-T-pc2",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-pc3",
@@ -2351,7 +2437,9 @@
       ],
       "retirement_task": "RET-T-pc3",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-pc4",
@@ -2403,7 +2491,9 @@
       ],
       "retirement_task": "RET-T-pc4",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-pc5",
@@ -2454,7 +2544,9 @@
       ],
       "retirement_task": "RET-T-pc5",
       "replacement_condition": "Independent successor qualification and owner acceptance; unresolved evidence remains held.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "resource_consumer": "Production operator or integration owner",
+      "escrow": "Separate stage-owned redacted evidence store; exact path, owner and hold deadline recorded at execution."
     },
     {
       "id": "T-retire",
@@ -2506,6 +2598,7 @@
       "permissions": [
         "P6 sole control metadata writer",
         "P11 application scoped actor/action",
+        "P15 fixture teardown identity",
         "P15 fixture teardown identity"
       ],
       "retirement_task": null,
@@ -2522,7 +2615,8 @@
       ],
       "acceptance": [
         "Inventory local fixture state, synthetic identities by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T00, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2571,7 +2665,8 @@
       ],
       "acceptance": [
         "Inventory poc gateway fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-poc-s1, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2620,7 +2715,8 @@
       ],
       "acceptance": [
         "Inventory poc control fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-poc-s2, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2676,7 +2772,8 @@
       ],
       "acceptance": [
         "Inventory poc transfer fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-poc-s3, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2725,7 +2822,8 @@
       ],
       "acceptance": [
         "Inventory poc broker fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-poc-s4, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2774,7 +2872,8 @@
       ],
       "acceptance": [
         "Inventory poc runner fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-poc-s5, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2814,53 +2913,6 @@
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
-      "id": "RET-T-poc-s6",
-      "worker": "S6",
-      "stage": "poc",
-      "title": "Retire or hold resources from T-poc-s6",
-      "depends_on": [
-        "T-poc-s6"
-      ],
-      "acceptance": [
-        "Inventory poc delivery fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
-      ],
-      "cleanup_before": [
-        "Record resource IDs, copies, holds, owner, inverse actions and baseline."
-      ],
-      "cleanup_during": [
-        "Freeze work and issuance, fence old authority, settle effects and retain held evidence; abort only eligible transfers."
-      ],
-      "cleanup_after": [
-        "Record origin and owner readback, residual PITR, logs, exports, external copies and hold deadlines; 404 is not proof of physical erasure."
-      ],
-      "owner": "delivery owner",
-      "requirements": [
-        "R8",
-        "O9",
-        "C5"
-      ],
-      "evidence": [
-        "../data-permissions/data.md",
-        "../stages/index.md"
-      ],
-      "issue_urls": [],
-      "disposition": "conditional retirement",
-      "temporary_resources": [],
-      "input_environment": "Exact scope and revision produced by T-poc-s6; independent readback required.",
-      "successor": "Custody owner tracks residual retention and holds to closure.",
-      "decision_ids": [
-        "D1"
-      ],
-      "permissions": [
-        "P10 delivery scoped event/sink",
-        "P15 fixture teardown identity"
-      ],
-      "retirement_task": null,
-      "replacement_condition": "Stage-local successor accepted or owner-approved abandonment; unresolved holds block deletion.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
-    },
-    {
       "id": "RET-T-prototype-s1",
       "worker": "S1",
       "stage": "prototype",
@@ -2870,7 +2922,8 @@
       ],
       "acceptance": [
         "Inventory prototype gateway fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-prototype-s1, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2919,7 +2972,8 @@
       ],
       "acceptance": [
         "Inventory prototype control fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-prototype-s2, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -2975,7 +3029,8 @@
       ],
       "acceptance": [
         "Inventory prototype transfer fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-prototype-s3, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3024,7 +3079,8 @@
       ],
       "acceptance": [
         "Inventory prototype broker fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-prototype-s4, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3073,7 +3129,8 @@
       ],
       "acceptance": [
         "Inventory prototype runner fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-prototype-s5, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3113,53 +3170,6 @@
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
-      "id": "RET-T-prototype-s6",
-      "worker": "S6",
-      "stage": "prototype",
-      "title": "Retire or hold resources from T-prototype-s6",
-      "depends_on": [
-        "T-prototype-s6"
-      ],
-      "acceptance": [
-        "Inventory prototype delivery fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
-      ],
-      "cleanup_before": [
-        "Record resource IDs, copies, holds, owner, inverse actions and baseline."
-      ],
-      "cleanup_during": [
-        "Freeze work and issuance, fence old authority, settle effects and retain held evidence; abort only eligible transfers."
-      ],
-      "cleanup_after": [
-        "Record origin and owner readback, residual PITR, logs, exports, external copies and hold deadlines; 404 is not proof of physical erasure."
-      ],
-      "owner": "delivery owner",
-      "requirements": [
-        "R8",
-        "O9",
-        "C5"
-      ],
-      "evidence": [
-        "../data-permissions/data.md",
-        "../stages/index.md"
-      ],
-      "issue_urls": [],
-      "disposition": "conditional retirement",
-      "temporary_resources": [],
-      "input_environment": "Exact scope and revision produced by T-prototype-s6; independent readback required.",
-      "successor": "Custody owner tracks residual retention and holds to closure.",
-      "decision_ids": [
-        "D1"
-      ],
-      "permissions": [
-        "P10 delivery scoped event/sink",
-        "P15 fixture teardown identity"
-      ],
-      "retirement_task": null,
-      "replacement_condition": "Stage-local successor accepted or owner-approved abandonment; unresolved holds block deletion.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
-    },
-    {
       "id": "RET-T-mvp-s1",
       "worker": "S1",
       "stage": "mvp",
@@ -3169,7 +3179,8 @@
       ],
       "acceptance": [
         "Inventory mvp gateway fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-mvp-s1, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3218,7 +3229,8 @@
       ],
       "acceptance": [
         "Inventory mvp control fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-mvp-s2, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3274,7 +3286,8 @@
       ],
       "acceptance": [
         "Inventory mvp transfer fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-mvp-s3, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3323,7 +3336,8 @@
       ],
       "acceptance": [
         "Inventory mvp broker fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-mvp-s4, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3372,7 +3386,8 @@
       ],
       "acceptance": [
         "Inventory mvp runner fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-mvp-s5, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3412,53 +3427,6 @@
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
-      "id": "RET-T-mvp-s6",
-      "worker": "S6",
-      "stage": "mvp",
-      "title": "Retire or hold resources from T-mvp-s6",
-      "depends_on": [
-        "T-mvp-s6"
-      ],
-      "acceptance": [
-        "Inventory mvp delivery fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
-      ],
-      "cleanup_before": [
-        "Record resource IDs, copies, holds, owner, inverse actions and baseline."
-      ],
-      "cleanup_during": [
-        "Freeze work and issuance, fence old authority, settle effects and retain held evidence; abort only eligible transfers."
-      ],
-      "cleanup_after": [
-        "Record origin and owner readback, residual PITR, logs, exports, external copies and hold deadlines; 404 is not proof of physical erasure."
-      ],
-      "owner": "delivery owner",
-      "requirements": [
-        "R8",
-        "O9",
-        "C5"
-      ],
-      "evidence": [
-        "../data-permissions/data.md",
-        "../stages/index.md"
-      ],
-      "issue_urls": [],
-      "disposition": "conditional retirement",
-      "temporary_resources": [],
-      "input_environment": "Exact scope and revision produced by T-mvp-s6; independent readback required.",
-      "successor": "Custody owner tracks residual retention and holds to closure.",
-      "decision_ids": [
-        "D1"
-      ],
-      "permissions": [
-        "P10 delivery scoped event/sink",
-        "P15 fixture teardown identity"
-      ],
-      "retirement_task": null,
-      "replacement_condition": "Stage-local successor accepted or owner-approved abandonment; unresolved holds block deletion.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
-    },
-    {
       "id": "RET-T-production-s1",
       "worker": "S1",
       "stage": "production",
@@ -3468,7 +3436,8 @@
       ],
       "acceptance": [
         "Inventory production gateway fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-production-s1, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3517,7 +3486,8 @@
       ],
       "acceptance": [
         "Inventory production control fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-production-s2, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3573,7 +3543,8 @@
       ],
       "acceptance": [
         "Inventory production transfer fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-production-s3, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3622,7 +3593,8 @@
       ],
       "acceptance": [
         "Inventory production broker fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-production-s4, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3671,7 +3643,8 @@
       ],
       "acceptance": [
         "Inventory production runner fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-production-s5, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3711,53 +3684,6 @@
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     },
     {
-      "id": "RET-T-production-s6",
-      "worker": "S6",
-      "stage": "production",
-      "title": "Retire or hold resources from T-production-s6",
-      "depends_on": [
-        "T-production-s6"
-      ],
-      "acceptance": [
-        "Inventory production delivery fixture or deployment by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
-      ],
-      "cleanup_before": [
-        "Record resource IDs, copies, holds, owner, inverse actions and baseline."
-      ],
-      "cleanup_during": [
-        "Freeze work and issuance, fence old authority, settle effects and retain held evidence; abort only eligible transfers."
-      ],
-      "cleanup_after": [
-        "Record origin and owner readback, residual PITR, logs, exports, external copies and hold deadlines; 404 is not proof of physical erasure."
-      ],
-      "owner": "delivery owner",
-      "requirements": [
-        "R8",
-        "O9",
-        "C5"
-      ],
-      "evidence": [
-        "../data-permissions/data.md",
-        "../stages/index.md"
-      ],
-      "issue_urls": [],
-      "disposition": "conditional retirement",
-      "temporary_resources": [],
-      "input_environment": "Exact scope and revision produced by T-production-s6; independent readback required.",
-      "successor": "Custody owner tracks residual retention and holds to closure.",
-      "decision_ids": [
-        "D1"
-      ],
-      "permissions": [
-        "P10 delivery scoped event/sink",
-        "P15 fixture teardown identity"
-      ],
-      "retirement_task": null,
-      "replacement_condition": "Stage-local successor accepted or owner-approved abandonment; unresolved holds block deletion.",
-      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
-    },
-    {
       "id": "RET-T-hosted-preflight",
       "worker": "S2",
       "stage": "mvp",
@@ -3767,7 +3693,8 @@
       ],
       "acceptance": [
         "Inventory hosted fixture account resources, isolated pool, IaC state by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-hosted-preflight, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3821,7 +3748,8 @@
       ],
       "acceptance": [
         "Inventory staged objects, orphan seals, retained state by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-retention, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3873,7 +3801,9 @@
       "acceptance": [
         "Inventory disposable provider resources, effect evidence by producer, owner, scope, replacement and retention deadline.",
         "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
-        "Retire disposable rehearsal promptly after independent settlement and evidence custody; never wait for live activation. If unsettled, retain named quarantine and evidence."
+        "Retire disposable rehearsal promptly after independent settlement and evidence custody; never wait for live activation. If unsettled, retain named quarantine and evidence.",
+        "Record producer T-effect, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment.",
+        "Disposable test-provider effects and staged/held artifacts may retire immediately after independent settlement and scoped evidence custody; no Production activation dependency."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3927,7 +3857,9 @@
       ],
       "acceptance": [
         "Inventory old writer, old routes, old grants by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-handoff, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment.",
+        "Inventory and independently verify old routes, copies, grants and writer denial before retirement; held copies remain under named custody."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -3980,7 +3912,8 @@
       ],
       "acceptance": [
         "Inventory optional sink, queue and DLQ by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-delivery, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -4027,7 +3960,8 @@
       ],
       "acceptance": [
         "Inventory vault connector and grants by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-pc1, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -4078,7 +4012,8 @@
       ],
       "acceptance": [
         "Inventory policy connector and grants by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-pc2, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -4130,7 +4065,8 @@
       ],
       "acceptance": [
         "Inventory compute connector and grants by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-pc3, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -4181,7 +4117,8 @@
       ],
       "acceptance": [
         "Inventory artifact connector and grants by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-pc4, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -4233,7 +4170,8 @@
       ],
       "acceptance": [
         "Inventory catalog connector and grants by producer, owner, scope, replacement and retention deadline.",
-        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage."
+        "After producer is stopped and successor or owner-approved abandonment condition is satisfied, independently verify scoped origin/listing and principal or launcher denial. Preserve unresolved effects under named hold; abort custody never waits for a later stage.",
+        "Record producer T-pc5, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
       ],
       "cleanup_before": [
         "Record resource IDs, copies, holds, owner, inverse actions and baseline."
@@ -4273,6 +4211,290 @@
       "retirement_task": null,
       "replacement_condition": "Stage-local successor accepted or owner-approved abandonment; unresolved holds block deletion.",
       "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+    },
+    {
+      "id": "W-poc",
+      "worker": "S1",
+      "stage": "poc",
+      "title": "poc integrated plan witness",
+      "depends_on": [
+        "T-poc-s1",
+        "T-poc-s2",
+        "T-poc-s3",
+        "T-poc-s4",
+        "T-poc-s5"
+      ],
+      "acceptance": [
+        "Run actual assembled S1\u2013S5 plan: concurrent C8 completions yield one deterministic legal winner and exact loser no-write readbacks of head, history, phase, receipt and outbox.",
+        "Replay same operation ID and digest after lost reply returns original receipt; changed digest conflicts. Reassigned stale same-head claim publishes nothing.",
+        "Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes."
+      ],
+      "cleanup_before": [
+        "Inventory scoped resources, owners, holds and inverse operation before starting."
+      ],
+      "cleanup_during": [
+        "Freeze claims and issuance on failure, preserve uncertain effects and evidence under a named hold."
+      ],
+      "cleanup_after": [
+        "Verify scoped readback and old principal denial, retain redacted receipt and record residual copies and deadlines."
+      ],
+      "owner": "independent test operator",
+      "requirements": [
+        "R1",
+        "R3",
+        "O1",
+        "O3",
+        "C1"
+      ],
+      "evidence": [
+        "../sources.md",
+        "../stages/index.md"
+      ],
+      "issue_urls": [],
+      "disposition": "required integrated witness",
+      "temporary_resources": [],
+      "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
+      "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
+      "decision_ids": [
+        "D1"
+      ],
+      "permissions": [
+        "P5 gateway scoped service call",
+        "P11 application scoped actor/action",
+        "P1 fixture developer",
+        "P11 synthetic test actors"
+      ],
+      "retirement_task": null,
+      "replacement_condition": null,
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "conditional_depends_on": []
+    },
+    {
+      "id": "W-prototype",
+      "worker": "S1",
+      "stage": "prototype",
+      "title": "prototype integrated plan witness",
+      "depends_on": [
+        "T-prototype-s1",
+        "T-prototype-s2",
+        "T-prototype-s3",
+        "T-prototype-s4",
+        "T-prototype-s5"
+      ],
+      "acceptance": [
+        "Run actual assembled S1\u2013S5 plan: concurrent C8 completions yield one deterministic legal winner and exact loser no-write readbacks of head, history, phase, receipt and outbox.",
+        "Replay same operation ID and digest after lost reply returns original receipt; changed digest conflicts. Reassigned stale same-head claim publishes nothing.",
+        "Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes."
+      ],
+      "cleanup_before": [
+        "Inventory scoped resources, owners, holds and inverse operation before starting."
+      ],
+      "cleanup_during": [
+        "Freeze claims and issuance on failure, preserve uncertain effects and evidence under a named hold."
+      ],
+      "cleanup_after": [
+        "Verify scoped readback and old principal denial, retain redacted receipt and record residual copies and deadlines."
+      ],
+      "owner": "independent test operator",
+      "requirements": [
+        "R1",
+        "R3",
+        "O1",
+        "O3",
+        "C1"
+      ],
+      "evidence": [
+        "../sources.md",
+        "../stages/index.md"
+      ],
+      "issue_urls": [],
+      "disposition": "required integrated witness",
+      "temporary_resources": [],
+      "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
+      "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
+      "decision_ids": [
+        "D1"
+      ],
+      "permissions": [
+        "P5 gateway scoped service call",
+        "P11 application scoped actor/action",
+        "P1 fixture developer",
+        "P11 synthetic test actors"
+      ],
+      "retirement_task": null,
+      "replacement_condition": null,
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "conditional_depends_on": []
+    },
+    {
+      "id": "W-mvp",
+      "worker": "S1",
+      "stage": "mvp",
+      "title": "mvp integrated plan witness",
+      "depends_on": [
+        "T-mvp-s1",
+        "T-mvp-s2",
+        "T-mvp-s3",
+        "T-mvp-s4",
+        "T-mvp-s5"
+      ],
+      "acceptance": [
+        "Run actual assembled S1\u2013S5 plan: concurrent C8 completions yield one deterministic legal winner and exact loser no-write readbacks of head, history, phase, receipt and outbox.",
+        "Replay same operation ID and digest after lost reply returns original receipt; changed digest conflicts. Reassigned stale same-head claim publishes nothing.",
+        "Interleave staging replacement and verify independent final protected byte attestation; deny runner seal delete/promote. Recheck current S2 authorization on read and compare exact sealed bytes."
+      ],
+      "cleanup_before": [
+        "Inventory scoped resources, owners, holds and inverse operation before starting."
+      ],
+      "cleanup_during": [
+        "Freeze claims and issuance on failure, preserve uncertain effects and evidence under a named hold."
+      ],
+      "cleanup_after": [
+        "Verify scoped readback and old principal denial, retain redacted receipt and record residual copies and deadlines."
+      ],
+      "owner": "independent test operator",
+      "requirements": [
+        "R1",
+        "R3",
+        "O1",
+        "O3",
+        "C1"
+      ],
+      "evidence": [
+        "../sources.md",
+        "../stages/index.md"
+      ],
+      "issue_urls": [],
+      "disposition": "required integrated witness",
+      "temporary_resources": [],
+      "input_environment": "Pinned synthetic fixture and scoped stage environment; live effects require separate gate.",
+      "successor": "Named dependent tasks consume revision-bound redacted evidence; credentials are never transferred.",
+      "decision_ids": [
+        "D1"
+      ],
+      "permissions": [
+        "P5 gateway scoped service call",
+        "P11 application scoped actor/action",
+        "P1 fixture developer",
+        "P11 synthetic test actors"
+      ],
+      "retirement_task": null,
+      "replacement_condition": null,
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md.",
+      "conditional_depends_on": []
+    },
+    {
+      "id": "RET-T-oracle",
+      "worker": "S1",
+      "stage": "prototype",
+      "title": "Retire or hold resources from T-oracle",
+      "depends_on": [
+        "T-oracle"
+      ],
+      "acceptance": [
+        "Inventory local native oracle, scheduler shim with owner, scope, escrow location and hold deadline.",
+        "Do not retire until T-measure hosted oracle replay has accepted evidence or owner records explicit abandonment; immediate abort freezes credentials and preserves evidence.",
+        "Use independently scoped P15 teardown, verify sibling denial, exact origin/readback and teardown-grant revocation; retain unresolved holds.",
+        "Record producer T-oracle, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
+      ],
+      "cleanup_before": [
+        "Record resource IDs, copies, holds, owner, inverse actions and baseline."
+      ],
+      "cleanup_during": [
+        "Freeze work and issuance, fence old authority, settle effects and retain held evidence; abort only eligible transfers."
+      ],
+      "cleanup_after": [
+        "Record origin and owner readback, residual PITR, logs, exports, external copies and hold deadlines; 404 is not proof of physical erasure."
+      ],
+      "owner": "conformance owner",
+      "requirements": [
+        "R3",
+        "R5",
+        "R6",
+        "O3",
+        "O5",
+        "O6",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "evidence": [
+        "../data-permissions/data.md",
+        "../stages/index.md"
+      ],
+      "issue_urls": [],
+      "disposition": "conditional retirement",
+      "temporary_resources": [],
+      "input_environment": "Exact scope and revision produced by T-effect; independent readback required.",
+      "successor": "Custody owner tracks residual retention and holds to closure.",
+      "decision_ids": [
+        "D1"
+      ],
+      "permissions": [
+        "P9 isolated job workload identity",
+        "P15 fixture teardown identity"
+      ],
+      "retirement_task": null,
+      "replacement_condition": "Retain until T-measure hosted oracle replay accepts scoped redacted evidence or owner records abandonment; quarantine and holds override retirement.",
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
+    },
+    {
+      "id": "RET-T-vcs",
+      "worker": "S1",
+      "stage": "production",
+      "title": "Retire or hold resources from T-vcs",
+      "depends_on": [
+        "T-vcs"
+      ],
+      "acceptance": [
+        "Inventory VCS ingress fixture, webhook credential with owner, scope, escrow location and hold deadline.",
+        "Do not retire until VCS qualification owner and T-vcs acceptance has accepted evidence or owner records explicit abandonment; immediate abort freezes credentials and preserves evidence.",
+        "Use independently scoped P15 teardown, verify sibling denial, exact origin/readback and teardown-grant revocation; retain unresolved holds.",
+        "Record producer T-vcs, named evidence consumer and escrow location/owner/hold deadline. Independent scoped P15 teardown verifies sibling denial and revokes teardown grant. Immediate abort custody preserves needed evidence; successful retirement waits for required consumer acceptance or explicit abandonment."
+      ],
+      "cleanup_before": [
+        "Record resource IDs, copies, holds, owner, inverse actions and baseline."
+      ],
+      "cleanup_during": [
+        "Freeze work and issuance, fence old authority, settle effects and retain held evidence; abort only eligible transfers."
+      ],
+      "cleanup_after": [
+        "Record origin and owner readback, residual PITR, logs, exports, external copies and hold deadlines; 404 is not proof of physical erasure."
+      ],
+      "owner": "VCS owner",
+      "requirements": [
+        "R3",
+        "R5",
+        "R6",
+        "O3",
+        "O5",
+        "O6",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "evidence": [
+        "../data-permissions/data.md",
+        "../stages/index.md"
+      ],
+      "issue_urls": [],
+      "disposition": "conditional retirement",
+      "temporary_resources": [],
+      "input_environment": "Exact scope and revision produced by T-effect; independent readback required.",
+      "successor": "Custody owner tracks residual retention and holds to closure.",
+      "decision_ids": [
+        "D1"
+      ],
+      "permissions": [
+        "P9 isolated job workload identity",
+        "P15 fixture teardown identity"
+      ],
+      "retirement_task": null,
+      "replacement_condition": "Retain until VCS qualification owner and T-vcs acceptance accepts scoped redacted evidence or owner records abandonment; quarantine and holds override retirement.",
+      "permission_scope": "Only named stage environment, tenant/workspace and action; actual account, resource selectors and vendor enforcement unqualified. See ../data-permissions/permissions.md."
     }
-  ]
+  ],
+  "conditional_dependency_policy": "A required conditional edge is fail-closed: until its predicate is resolved, activation is blocked; when true its prerequisite must pass. Predicate false must be positively evidenced. Plan-only gates do not depend on live activation."
 }
