@@ -53,3 +53,7 @@ Healthy measures progress or liveness; Ready means admission of the specified wo
 ### Phase 6 runtime assessment
 
 [Runtime options and paired qualification](runtime/index.md) compare role-stage choices without assuming performance improvements or changing the Linux execution and authority boundaries.
+
+### Reconciled stage sequence
+
+The [canonical prospective stages](stages/index.md) supersede earlier stage sequencing where it differs, while retaining the independent drafts as history. The [provisional portfolio registry](stages/portfolio.md) records separately gated integrations. No stage qualification is claimed.

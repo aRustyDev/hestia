@@ -29,6 +29,10 @@
     "data-permissions/data.md",
     "data-permissions/permissions.md",
     "runtime/index.md",
-    "runtime/measurement.md"
+    "runtime/measurement.md",
+    "stages/backward.md",
+    "stages/forward.md",
+    "stages/index.md",
+    "stages/portfolio.md"
   ]
 }
