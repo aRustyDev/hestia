@@ -57,3 +57,7 @@ Healthy measures progress or liveness; Ready means admission of the specified wo
 ### Reconciled stage sequence
 
 The [canonical prospective stages](stages/index.md) supersede earlier stage sequencing where it differs, while retaining the independent drafts as history. The [provisional portfolio registry](stages/portfolio.md) records separately gated integrations. No stage qualification is claimed.
+
+### Phase 10 task conversion
+
+[Task bundle](tasks/index.md) contains the proposed machine-readable graph, role-stage records, independent plan and effect gates, and resource retirement work.

@@ -33,6 +33,9 @@
     "stages/backward.md",
     "stages/forward.md",
     "stages/index.md",
-    "stages/portfolio.md"
+    "stages/portfolio.md",
+    "tasks/index.md",
+    "tasks/graph.json",
+    "tasks/bundle.json"
   ]
 }

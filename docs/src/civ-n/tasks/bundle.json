@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "plan",
+  "application_id": "app-civ-n",
+  "environment": "production",
+  "inputs": [
+    "../stages/index.md",
+    "../workers/index.md",
+    "../revised-seams.md",
+    "../data-permissions/index.md",
+    "../runtime/index.md"
+  ],
+  "artifacts": [
+    "index.md",
+    "graph.json"
+  ]
+}
