@@ -11,3 +11,33 @@ The proposal has one authoritative control-plane writer for run, workspace and s
 **Required before a real apply:** prove single admission and claim under concurrency and lost replies; bind approval to exact plan, source and state version; reject stale claims and credentials; fence state writes; preserve and reconcile interrupted apply without blind replay; verify encryption, access, secret lifecycle and isolation; establish a recoverable operator path; and qualify provider consistency, durability, limits, deletion and bootstrap in the intended account. The fork's local success does not satisfy these gates for a hosted deployment or the newer upstream revision.
 
 **Compatibility policy.** Maintain an explicit operation-by-operation matrix for the TFE and native APIs, status codes and representations, authentication, engine behavior, UI and event streams. Unsupported operations must fail clearly, not suggest parity. OpenTofu is the first engine; Terraform, Terragrunt, Pulumi and Ansible behavior require separate decisions and evidence. Upstream remains authoritative for its own release, not automatically for an independently implemented service.
+
+## Revised architecture — Phase 3
+
+<a id="app-civ-n"></a>
+
+This revision supersedes the initial deployment hypotheses above while retaining them as history. It proposes hosted qualification in a production-target design; the first executable lane is an isolated **synthetic OpenTofu plan**, not a real provider apply. See [revised seams and source deltas](revised-seams.md) for contracts, alternatives, provider qualifications and gates. No hosted behavior is asserted.
+
+[Deployment and readiness](deployment.html) · [Trust boundaries](boundaries.html) · [Block tree](blocks.html) · [Primary blueprint](blueprint.html) · [Bundle manifest](bundle.json)
+
+### Logical roles and operating criteria
+
+Healthy measures progress or liveness; Ready means admission of the specified work is safe. These are proposed criteria, not observed health.
+
+<a id="svc-gateway"></a>
+**S1 Gateway:** Healthy: serves authenticated protocol requests. Ready: identity and private control transport work and supported routes are configured. Gateway maps native/TFE protocols but does not own state.
+
+<a id="svc-control"></a>
+**S2 Control:** Healthy: command loop and authoritative store respond. Ready: schema, authority epoch, transactional guards and required protected storage are verified; quarantine affected workspace when uncertain. Control is the sole metadata writer.
+
+<a id="svc-transfer"></a>
+**S3 Transfer:** Healthy: transfer endpoint responds. Ready: private staging and protected sealing paths pass access and integrity checks; no runner may promote, overwrite or delete a seal.
+
+<a id="svc-broker"></a>
+**S4 Broker:** Healthy: issuance service responds. Ready: issuer, policy, expiry and revocation checks pass; deny issuance for quarantined or unclaimed phases.
+
+<a id="svc-runner"></a>
+**S5 Linux runner:** Healthy: isolated job reports progress. Ready: a valid phase claim, pinned image, isolation, capacity and credential policy pass. A live job does not imply its provider effect is known.
+
+<a id="svc-delivery"></a>
+**S6 Delivery:** Healthy: outbox poller progresses. Ready: durable event claims and destination configuration work; paused delivery does not block authority or imply event delivery.
