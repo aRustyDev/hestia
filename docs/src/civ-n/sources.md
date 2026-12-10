@@ -1,0 +1,12 @@
+# Source and evidence register
+
+All paths below are repository-relative and bound to the stated commit. Local source trees were read-only. They diverged at merge base `5c7a496a55f739b83abd0c02beea46df90ed90fa`: 56 fork-only and 631 upstream-only commits. The following sources are not interchangeable.
+
+| ID | Source and scope | Use |
+| --- | --- | --- |
+| S-UP | TerraPod upstream `30ff855ddb9a4e0de217f671f1a81180b707b352`; `docs/runners.md`, `docs/remote-state.md`, `docs/vcs-workflows.md`, `docs/authentication.md`, `docs/artifact-retention.md`; `services/terrapod/api/routers/{runs,state_management,run_artifacts,vcs_events,notification_configurations}.py`, `services/terrapod/runner/phases/` | Current native semantics and operation anchors. Verify exact route, state transition and release contract during design; paths alone do not establish parity. |
+| S-FORK | Fork `45257031c7e3a568147af6ff154d0b0cb689fdac`; `cloudflare-poc/README.md`, `cloudflare-poc/src/{control,runs,broker,upstream-runner,state-lifecycle,vcs,configure}.ts` | Candidate Cloudflare proof, not current native semantics. Its VCS fixture references TerraPod `v2.0.0-beta.7`, `9f90abaad84d50556ee3bcd705eb9569439b5f35`. It describes explicitly linked OpenTofu merge-then-apply and synthetic providers. |
+| S-CONF | S-FORK `scripts/conformance/receipts/README.md` and adjacent JSON receipts; `scripts/conformance/{NATIVE-FIXTURE,MANAGED-FIXTURE}.md` | Local disposable fixture evidence only. The beta.7 comparison reports 16 passes, three failures, one unimplemented, two blocked of 22; see receipt for exact snapshot and cases. State download matched synthetic bytes in a separate candidate snapshot. Managed local OpenTofu 1.12.4 plan completed on both; interrupted apply had different terminal statuses and state pointers. These are not hosted or newer-upstream parity results. |
+| S-OBS | S-FORK `cloudflare-observability/{README,monitoring-map,runbook,integration}.md`, `sql/` | Candidate operational queries and recovery signals, not evidence of production monitoring or provider guarantees. |
+
+Evidence gaps: no current-upstream differential run, hosted or live-provider qualification, provider capability/limit evidence, account-specific permissions, operational retention/deletion readback, or production security review is asserted here. Review pinned sources at each later gate, recording exact candidate digest and environment. The fork README explicitly identifies production connection RBAC, live-provider qualification, apply-then-merge and other work as future parity work.
