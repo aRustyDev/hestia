@@ -36,6 +36,8 @@
     "stages/portfolio.md",
     "tasks/index.md",
     "tasks/graph.json",
-    "tasks/bundle.json"
+    "tasks/bundle.json",
+    "roadmap/index.md",
+    "roadmap/bundle.json"
   ]
 }

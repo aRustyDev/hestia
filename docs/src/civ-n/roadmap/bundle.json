@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "kind": "roadmap",
+  "application_id": "app-civ-n",
+  "environment": "production",
+  "inputs": ["../tasks/index.md", "../tasks/graph.json", "../stages/index.md"],
+  "artifacts": ["index.md"]
+}

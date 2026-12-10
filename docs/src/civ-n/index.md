@@ -61,3 +61,7 @@ The [canonical prospective stages](stages/index.md) supersede earlier stage sequ
 ### Phase 10 task conversion
 
 [Task bundle](tasks/index.md) contains the proposed machine-readable graph, role-stage records, independent plan and effect gates, and resource retirement work.
+
+### Phase 11 roadmap
+
+The [delivery roadmap](roadmap/index.md) derives stage milestones, bootstrap and lifecycle obligations from the independently reviewed task graph.
