@@ -65,3 +65,7 @@ The [canonical prospective stages](stages/index.md) supersede earlier stage sequ
 ### Phase 11 roadmap
 
 The [delivery roadmap](roadmap/index.md) derives stage milestones, bootstrap and lifecycle obligations from the independently reviewed task graph.
+
+### Phase 12 decisions
+
+The [decision status index](adrs/index.md) records design boundaries, conditional choices and deferred capabilities with task and evidence links.
