@@ -35,3 +35,8 @@ A [presigned R2 URL](https://developers.cloudflare.com/r2/api/s3/presigned-urls/
 Pre-execution: apply [CL1](data.md#cleanup-tasks-and-retained-evidence), establish synthetic principals and separate management/runtime credentials, document grant issuers and test budget. During: apply [CL2](data.md#cleanup-tasks-and-retained-evidence), record scoped successes and denials, preserve quarantined artifacts and actual effect evidence. Post-execution: apply [CL3](data.md#cleanup-tasks-and-retained-evidence), revoke and verify credentials and enumerate residual PITR, backups, external copies and holds. Retention expiry and owner acknowledgments may outlive teardown and need assigned follow-up; no local cleanup, revoked credential or 404 alone proves provider-side physical disposal.
 
 Official links in this inventory are documentation inputs, carried from analysis dated 2026-12-10; current exact permissions, service availability, storage location, TTL, limits and account entitlement must be rechecked and tested in an authorized environment. Provider intervention or Support cannot be a baseline prerequisite: use a documented self-service operation, independently usable native fallback, or defer the affected capability.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Inventory the deployer, scoped observer, independent reviewer and sink custodian. Test intended query access and foreign denial, record sampling and retention, then restore grants and verify disposal. See [Civ n OBS-v1](../observability.md#task-observe).

@@ -194,3 +194,8 @@ Existing identifiers remain unchanged. The revised seams **D1 decision** means o
 The source register pins upstream `30ff855ddb9a4e0de217f671f1a81180b707b352`, fork `45257031c7e3a568147af6ff154d0b0cb689fdac`, and beta.7 comparator `9f90abaad84d50556ee3bcd705eb9569439b5f35`. Fork fixture flags, Go transfer and SOPS helper are not production commitments. Duplicate fork migration prefixes 0034–0036 require classification before adoption. Official provider links describe documented mechanisms, not account qualification.
 
 No new mandatory graph dependency is invented here. Direct bearer, automated retention and broader engines remain excluded until independently reviewed tasks and release gates exist. Human owners, scopes, jurisdiction, SLOs, provider settlement, historical decryption and independent restore authority remain open. Historical backward and forward drafts remain intact. A separate independent ADR review is required.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+OBS-v1 is the portfolio development requirement. Retain stronger service-specific restrictions. Any prohibited signal needs a reviewed alternative with an owner, test receipt and review trigger. Existing proposed sink and release decisions keep their status. See [Civ n OBS-v1](../observability.md#dec-obs-v1).
