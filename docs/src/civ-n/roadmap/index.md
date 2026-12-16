@@ -57,3 +57,8 @@ Stage-specific task records define precise pre/during/post predicates and [retir
 ## Evidence limits and open gates
 
 Named gates still require assigned operators and execution evidence: account and tier entitlement/limits, exact management and binding scopes, placement and jurisdiction, issuer/secret custody, Linux pool isolation, D1/R2 semantics and restoration, direct deletion readback, provider revocation and in-flight settlement, resource/cost SLOs, compatible rollback and independent owner approval. The [provider qualification grid](../sources.md#official-provider-evidence-and-qualification-grid) lists official self-service mechanisms and fallbacks, not proofs for a particular account. No roadmap milestone may convert a local fixture, historical beta.7 result, independent rehearsal or documentation review into evidence of a hosted or live capability. No task-graph conflict was identified in deriving this roadmap; any later sequencing conflict returns to graph review rather than creating an implicit task here.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Require the Observed checkpoint for each working slice before refinement and at each stage exit. Schedule isolated hosted observation at first deployment and by Prototype exit for serving Workers. Keep pilot and release gates separate. See [Civ n OBS-v1](../observability.md#task-observe).

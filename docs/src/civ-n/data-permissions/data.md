@@ -42,3 +42,8 @@ Each row is a distinct copy family; inventory individual resource IDs, tenant, o
 **CL2 During:** independently freeze admission, dispatch and issuance; stop or fence stale deployments and claims, settle in-flight provider calls and quarantine uncertain effects. Reserve C6 eligibility, prevent new references and recheck pins and holds. Abort incomplete transfers and delete eligible orphans through direct origin. Verify sibling resources remain; drain or record undelivered events. Preserve job files and provider request IDs while needed for recovery.
 
 **CL3 After:** read resource listings and direct fetches at each owner, then remove routes, jobs, bindings, fixture resources and credentials in dependency order. Demonstrate old principals denied after propagation. Separately account for PITR, backups, exports, logs, external copies and retention deadlines. Record operator, scope, timestamps, attempted action, actual readback, residual retention and pending owner acknowledgment. A 404 is evidence of the observed interface only, not proof of physical erasure. Cleanup is not a substitute for recovery.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Carry opaque correlation across the listed boundaries. Inspect automatic capture, exports and retry links with synthetic markers. Treat diagnostic copies as restricted, with sampled records separate from durable audit. See [Civ n OBS-v1](../observability.md#task-observe).

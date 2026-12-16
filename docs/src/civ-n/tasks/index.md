@@ -2099,3 +2099,8 @@ Status: proposed, unexecuted. [Authoritative machine-readable graph](graph.json)
 ## Interpretation
 
 Production plan-only does not depend on effect rehearsal or live activation. Unknown actual effect quarantines the same workspace and denies new work, issuance and publication until independently reconciled; separately qualified clean workspaces may retain plan-only service. No Support-dependent fallback is assumed.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+For each applicable task, add the matching role check after working behavior and before refinement. Include independent evidence of success, fault, recovery, signal safety and cleanup. A failed observation holds the affected path. See [Civ n OBS-v1](../observability.md#task-observe).

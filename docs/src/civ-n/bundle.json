@@ -39,6 +39,7 @@
     "tasks/bundle.json",
     "roadmap/index.md",
     "roadmap/bundle.json",
-    "adrs/index.md"
+    "adrs/index.md",
+    "observability.md"
   ]
 }
